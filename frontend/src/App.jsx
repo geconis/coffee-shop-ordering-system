@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import "./index.css";
 
-const API_URL = "http://localhost:3000/api";
+const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api`;
 
 function App() {
   const [products, setProducts] = useState([]);
@@ -97,7 +97,7 @@ const deleteProduct = async (productId) => {
     setProducts((currentProducts) =>
       currentProducts.filter((product) => product.id !== productId)
     );
-  } catch (error) {
+  } catch {
     alert("Не вдалося видалити товар");
   }
 };
@@ -136,7 +136,7 @@ const updateProduct = async () => {
     );
 
     setEditingProduct(null);
-  } catch (error) {
+  } catch {
     alert("Не вдалося оновити товар");
   }
 };
@@ -172,7 +172,7 @@ const createProduct = async () => {
       image: "",
       categoryId: "",
     });
-  } catch (error) {
+  } catch {
     alert("Не вдалося додати товар");
   }
 };
