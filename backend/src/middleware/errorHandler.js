@@ -1,5 +1,12 @@
+const logger = require("../utils/logger");
+
 const errorHandler = (error, req, res, next) => {
-  console.error(error);
+  logger.error("Request processing error", {
+    method: req.method,
+    url: req.originalUrl,
+    message: error.message,
+    stack: error.stack,
+  });
 
   if (res.headersSent) {
     return next(error);

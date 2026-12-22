@@ -1,5 +1,6 @@
 const cors = require("cors");
 const express = require("express");
+const logger = require("./utils/logger");
 const errorHandler = require("./middleware/errorHandler");
 const categoryRoutes = require("./routes/categoryRoutes");
 const productRoutes = require("./routes/productRoutes");
@@ -11,6 +12,27 @@ const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use(cors());
+
+app.use((req, res, next) => {
+  logger.info("Request received", {
+    method: req.method,
+    url: req.originalUrl,
+  });
+
+  const start = Date.now();
+
+  res.on("finish", () => {
+    logger.info("HTTP request completed", {
+      method: req.method,
+      url: req.originalUrl,
+      ip: req.ip,
+      statusCode: res.statusCode,
+      responseTime: `${Date.now() - start}ms`,
+    });
+  });
+
+  next();
+});
 
 app.use("/api/categories", categoryRoutes);
 app.use("/api/products", productRoutes);
@@ -26,5 +48,7 @@ app.get("/", (req, res) => {
 app.use(errorHandler);
 
 app.listen(PORT, "0.0.0.0", () => {
-  console.log(`Server is running on http://localhost:${PORT}`);
+  logger.info("Server started", {
+    port: PORT,
+  });
 });

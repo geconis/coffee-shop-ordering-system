@@ -43,4 +43,32 @@ describe("Cart", () => {
 
     expect(result[0].quantity).toBe(2);
   });
+
+  it("should add a different product without changing existing items", () => {
+    const cart = [
+      {
+        id: 1,
+        name: "Coffee",
+        price: "55",
+        quantity: 2,
+      },
+    ];
+
+    const product = {
+      id: 2,
+      name: "Tea",
+      price: "35",
+    };
+
+    const result = addToCart(cart, product);
+
+    expect(result).toHaveLength(2);
+    expect(result[0].quantity).toBe(2);
+    expect(result[1]).toEqual({
+      id: 2,
+      name: "Tea",
+      price: "35",
+      quantity: 1,
+    });
+  });
 });
